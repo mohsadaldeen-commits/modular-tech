@@ -41,7 +41,7 @@
 <div class="fields two"><label class="field" id="gapField">فراغ الواجهة<input type="number" id="gap" min="0" max="10" step="0.5"></label><label class="field">رقم / لون الخشب<input id="material" placeholder="مثال: 8681SU"></label></div>
 <div class="field finish"><span>لون المعاينة</span><div id="swatches" class="swatches"><button type="button" aria-label="أبيض" data-color="#f4f4ee" style="--sw:#f4f4ee"></button><button type="button" aria-label="خشبي" data-color="#c6a07c" style="--sw:#c6a07c"></button><button type="button" aria-label="رمادي" data-color="#c4c9ca" style="--sw:#c4c9ca"></button><button type="button" aria-label="فحمي" data-color="#54616a" style="--sw:#54616a"></button><button type="button" aria-label="أخضر" data-color="#5b807c" style="--sw:#5b807c"></button><input type="color" id="color" aria-label="لون آخر"></div></div>
 <details id="rulesDetails"><summary>طريقة التصنيع <span>⌄</span></summary><div class="innerDetails"><label class="field" id="ruleField">قالب القياسات<select id="rule"><option value="standard">عام — السقف والقاعدة بين الجانبين</option><option value="sample">مطابق للعينة المصوّرة (تجريبي)</option></select></label><p class="hint" id="ruleNote"></p><label class="field">رقم / لون الكنت<input id="edgeCode" placeholder="مثال: PVC 3102"></label><label class="field">ملاحظات<input id="notes" placeholder="أية تفاصيل خاصة"></label></div></details>
-<button class="primary save" id="saveBtn">حفظ المشروع</button>
+<button class="primary save" id="saveBtn">حفظ المشروع وتنزيل PDF</button>
 </div>
 </section>
 <section class="panel visual">
@@ -54,7 +54,7 @@
 </div>
 </section>
 </div>
-<section class="panel results"><div class="panelhead resultshead"><div><span class="section-icon">▤</span><h2>قائمة التصنيع</h2></div><div class="export"><button id="csvBtn" class="outline small">⇩ CSV</button><button id="pdfBtn" class="primary small">طباعة / PDF</button></div></div>
+<section class="panel results"><div class="panelhead resultshead"><div><span class="section-icon">▤</span><h2>قائمة التصنيع</h2></div><div class="export"><button id="csvBtn" class="outline small">⇩ CSV</button><button id="pdfBtn" class="primary small">تنزيل PDF</button></div></div>
 <div class="resulttabs"><button data-tab="cuts" class="active">جدول القص</button><button data-tab="hardware">الإكسسوارات</button><button data-tab="edge">الكنت</button></div>
 <div id="resultBody"></div>
 </section>
@@ -64,6 +64,7 @@
 <dialog id="projectsDialog"><div class="dialoghead"><h2>مشاريعي المحفوظة</h2><button class="close" data-close="projectsDialog">×</button></div><div id="projectList"></div><p class="hint">المشاريع محفوظة على هذا الجهاز فقط.</p></dialog>
 <dialog id="installDialog"><div class="dialoghead"><h2>تثبيت التطبيق</h2><button class="close" data-close="installDialog">×</button></div><p>من الآيفون، افتح الرابط في Safari، ثم:</p><ol><li>اضغط زر المشاركة (مربع مع سهم للأعلى).</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة».</li></ol><p>سيظهر التطبيق بين تطبيقات الهاتف.</p></dialog>
 <div class="toast" role="status" id="toast"></div><section id="printSheet"></section>
+<script src="./pdf.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>
