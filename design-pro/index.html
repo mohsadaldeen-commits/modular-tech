@@ -1,70 +1,18 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10283d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Design Pro">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="icon" href="./icon-192.png">
-<title>MODULAR DESIGN PRO</title>
-<link rel="stylesheet" href="./style.css">
-</head>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172c36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Design Pro"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./studio-v3.css"><title>MODULAR DESIGN PRO</title></head>
 <body>
-<div class="shell">
-<header class="top"><div class="brand"><img src="./icon-192.png" alt="" width="44" height="44"><div><strong dir="ltr">MODULAR <span>DESIGN</span></strong><small>تصميم وتصنيع الأثاث</small></div></div><div class="header-actions"><button class="subtle light" id="installBtn">＋ تثبيت</button><button id="newBtn" class="primary">＋ مشروع جديد</button></div></header>
+<header class="bar"><a class="brand" href="./"><img src="icon-192.png" alt=""><span><b dir="ltr">MODULAR <em>DESIGN PRO</em></b><small>تصميم الأثاث · مخططات التصنيع</small></span></a><div class="bar-actions"><button id="install" class="quiet">تثبيت</button><button id="library" class="quiet">مشاريعي</button><button id="new" class="accent">＋ مشروع جديد</button></div></header>
 <main>
-<section class="intro"><div><div class="eyebrow">مساحة التصميم</div><h1>صمّم أثاثك بدقة.</h1><p>أدخل القياسات، عدّل التفاصيل، وأنشئ قائمة القص والمخططات.</p></div><button class="outline" id="projectsBtn"><span>▣</span> مشاريعي <span class="count" id="projectCount">0</span></button></section>
-<section class="templates" aria-label="نوع التصميم">
-<button class="template selected" data-type="cabinet"><span class="template-icon"><svg viewBox="0 0 50 50"><path d="M7 13 16 7h27v31l-9 6H7Z" fill="#e6edf2" stroke="#385a71"/><path d="M7 13h27v31H7Zm27 0 9-6M34 44l9-6M20.5 13v31M17 25v8M24 25v8" fill="none" stroke="#385a71" stroke-width="1.4"/></svg></span><span><b>خزانة منخفضة</b><small>أبواب ورفوف</small></span></button>
-<button class="template" data-type="tall"><span class="template-icon"><svg viewBox="0 0 50 50"><path d="M12 7 19 3h23v40l-7 4H12Z" fill="#e6edf2" stroke="#385a71"/><path d="M12 7h23v40H12ZM35 7l7-4M24 7v40M21 21v11M27 21v11" fill="none" stroke="#385a71" stroke-width="1.4"/></svg></span><span><b>خزانة مرتفعة</b><small>أبواب ورفوف</small></span></button>
-<button class="template" data-type="drawers"><span class="template-icon"><svg viewBox="0 0 50 50"><path d="M8 11 16 5h26v33l-8 6H8Z" fill="#e6edf2" stroke="#385a71"/><path d="M8 11h26v33H8ZM34 11l8-6M8 19h26M8 27h26M8 35h26M17 15h8M17 23h8M17 31h8M17 39h8" fill="none" stroke="#385a71" stroke-width="1.4"/><circle cx="13" cy="45" r="2" fill="#385a71"/><circle cx="29" cy="45" r="2" fill="#385a71"/></svg></span><span><b>وحدة جرارات</b><small>أدراج ومسارات</small></span></button>
-<button class="template" data-type="desk"><span class="template-icon"><svg viewBox="0 0 50 50"><path d="M4 14 13 7h33l-9 7H4Zm0 0v4h33l9-7V7M8 18v26h4V18m22 0v26h4V18m4-2v23h4V11" fill="#e6edf2" stroke="#385a71" stroke-width="1.4"/></svg></span><span><b>مكتب مستقيم</b><small>سطح وجوانب</small></span></button>
+<section class="project-head"><div><span class="eyebrow">مساحة العمل</span><h1 id="projectTitle">مشروع جديد</h1><p id="projectSummary"></p></div><div class="project-actions"><button id="save" class="outline">حفظ المشروع</button><button id="pdf" class="accent">↓ حفظ PDF</button></div></section>
+<section class="card project-info"><button class="simple wide" id="projectToggle">بيانات الطلبية <span>⌄</span></button><div id="projectFields" class="fields project-grid"></div></section>
+<section class="module-work"><aside class="units card"><div class="card-head"><h2>وحدات المشروع</h2><button id="add" class="small accent">＋ إضافة</button></div><div id="unitList"></div><div class="unit-tools"><button id="duplicate" class="outline small">نسخ الوحدة</button><button id="delete" class="danger small">حذف</button></div></aside>
+<div class="work-middle"><section class="card viewport"><div class="card-head"><div><span class="eyebrow">المخطط</span><h2 id="unitTitle"></h2></div><span class="pill" id="dims"></span></div><div class="view-controls"><div class="seg" id="views"><button data-view="iso" class="on">3D</button><button data-view="front">أمامي</button><button data-view="side">جانبي</button><button data-view="top">علوي</button></div><div class="seg" id="scope"><button data-scope="unit" class="on">الوحدة</button><button data-scope="project">المشروع</button></div></div><div class="drawing"><canvas id="drawing" width="900" height="650" aria-label="مخطط الأثاث"></canvas><div id="drawingHint">اسحب لتدوير المنظور</div></div><div class="visual-tools"><label><input type="checkbox" id="inside"> إظهار الداخل</label><label><input type="checkbox" id="wire"> رسم خطي</label><label class="angle">دوران <input id="angle" type="range" min="0" max="360" value="30"></label><button id="resetView" class="small outline">إعادة ضبط</button></div><div id="error" role="alert" hidden></div></section>
+<section class="card result"><div class="card-head"><h2>قائمة التصنيع</h2><button id="csv" class="outline small">↓ CSV</button></div><div id="stats" class="stats"></div><div class="seg" id="resultsTabs"><button data-result="cut" class="on">ألواح القص</button><button data-result="edge">الكنت</button><button data-result="hardware">الإكسسوارات</button></div><div id="results" class="table-wrap"></div><p class="note">قياسات محسوبة حسب إعدادات الوحدة. راجعها قبل اعتماد القص.</p></section></div>
+<aside class="card editor"><div class="card-head"><h2>إعدادات الوحدة</h2><span class="pill">mm</span></div><div class="seg edit-tabs" id="editTabs"><button data-tab="dims" class="on">أبعاد</button><button data-tab="layout">تقسيم</button><button data-tab="materials">خامات</button><button data-tab="rules">تصنيع</button><button data-tab="position">موقع</button></div><div id="edit" class="edit-body"></div></aside>
 </section>
-<div class="workspace">
-<section class="panel config">
-<div class="panelhead"><div><span class="section-icon">⌗</span><h2>مواصفات التصميم</h2></div><span class="unit">mm</span></div>
-<div class="configbody">
-<label class="field">اسم المشروع<input id="name" value="خزانة مكتبية" maxlength="80" placeholder="اسم المشروع"></label>
-<div class="fields two"><label class="field">رقم الطلب<input id="order" placeholder="اختياري"></label><label class="field">الزبون<input id="client" placeholder="اختياري"></label></div>
-<h3>الأبعاد الخارجية</h3>
-<div class="fields three"><label class="field">العرض W<input type="number" id="width" min="100" max="6000" step="0.5" inputmode="decimal"></label><label class="field">الارتفاع H<input type="number" id="height" min="100" max="4000" step="0.5" inputmode="decimal"></label><label class="field">العمق D<input type="number" id="depth" min="100" max="2000" step="0.5" inputmode="decimal"></label></div>
-<div class="fields two"><label class="field">سمك اللوح<input type="number" id="thickness" min="8" max="50" step="0.5"></label><label class="field" id="backField">سمك الظهر<input type="number" id="back" min="2" max="25" step="0.5"></label></div>
-<div class="fields two"><label class="field">الكمية<input type="number" id="quantity" min="1" max="99" step="1"></label><label class="field" id="baseField">ارتفاع القاعدة / العجلات<input type="number" id="base" min="0" max="200" step="1"></label></div>
-<h3>التجهيزات والتقسيم</h3>
-<div class="fields two" id="cabinetFields"><label class="field">عدد الأبواب<input type="number" id="doors" min="0" max="8" step="1"></label><label class="field">عدد الرفوف<input type="number" id="shelves" min="0" max="12" step="1"></label></div>
-<div class="fields two" id="drawerFields" hidden><label class="field">عدد الجرارات<input type="number" id="drawers" min="1" max="8" step="1"></label><label class="field">فراغ المسار لكل جانب<input type="number" id="slide" min="8" max="30" step="0.5"></label></div>
-<div class="fields two" id="deskFields" hidden><label class="field">سمك السطح<input type="number" id="deskTop" min="12" max="50" step="0.5"></label><label class="field">ارتفاع ستر المكتب<input type="number" id="modesty" min="0" max="700" step="1"></label></div>
-<div class="fields two"><label class="field" id="gapField">فراغ الواجهة<input type="number" id="gap" min="0" max="10" step="0.5"></label><label class="field">رقم / لون الخشب<input id="material" placeholder="مثال: 8681SU"></label></div>
-<div class="field finish"><span>لون المعاينة</span><div id="swatches" class="swatches"><button type="button" aria-label="أبيض" data-color="#f4f4ee" style="--sw:#f4f4ee"></button><button type="button" aria-label="خشبي" data-color="#c6a07c" style="--sw:#c6a07c"></button><button type="button" aria-label="رمادي" data-color="#c4c9ca" style="--sw:#c4c9ca"></button><button type="button" aria-label="فحمي" data-color="#54616a" style="--sw:#54616a"></button><button type="button" aria-label="أخضر" data-color="#5b807c" style="--sw:#5b807c"></button><input type="color" id="color" aria-label="لون آخر"></div></div>
-<details id="rulesDetails"><summary>طريقة التصنيع <span>⌄</span></summary><div class="innerDetails"><label class="field" id="ruleField">قالب القياسات<select id="rule"><option value="standard">عام — السقف والقاعدة بين الجانبين</option><option value="sample">مطابق للعينة المصوّرة (تجريبي)</option></select></label><p class="hint" id="ruleNote"></p><label class="field">رقم / لون الكنت<input id="edgeCode" placeholder="مثال: PVC 3102"></label><label class="field">ملاحظات<input id="notes" placeholder="أية تفاصيل خاصة"></label></div></details>
-<button class="primary save" id="saveBtn">حفظ المشروع وتنزيل PDF</button>
-</div>
-</section>
-<section class="panel visual">
-<div class="panelhead"><div><span class="section-icon">◇</span><h2>المخطط الهندسي</h2></div><span class="live"><i></i> تحديث مباشر</span></div>
-<div class="visualbody">
-<div class="visualtop"><div><h3 id="designTitle">خزانة مكتبية</h3><span dir="ltr" id="sizeLine">733.5 × 815 × 380 mm</span></div><div class="segments"><button data-view="iso" class="active">3D</button><button data-view="front">أمامي</button><button data-view="side">جانبي</button><button data-view="top">علوي</button></div></div>
-<div class="canvas" id="canvas"><span class="canvas-caption" id="viewCaption">منظور ثلاثي الأبعاد</span><div id="drawing"></div><div class="canvas-footer"><span>المقياس تلقائي · ملم</span><button id="insideBtn" class="outline small">إظهار الداخل</button></div></div>
-<div class="statgrid"><div><small>عدد القطع</small><b id="partCount">—</b><span>قطعة</span></div><div><small>مساحة الألواح</small><b id="area">—</b><span>م²</span></div><div><small>الكنت التقريبي</small><b id="edgeTotal">—</b><span>متر</span></div></div>
-<div class="notice" id="warning"><span>ⓘ</span><div><b>مراجعة قبل القص</b><p id="warningText">القياسات تقديرية حتى اعتماد قواعد التصنيع.</p></div></div>
-</div>
-</section>
-</div>
-<section class="panel results"><div class="panelhead resultshead"><div><span class="section-icon">▤</span><h2>قائمة التصنيع</h2></div><div class="export"><button id="csvBtn" class="outline small">⇩ CSV</button><button id="pdfBtn" class="primary small">تنزيل PDF</button></div></div>
-<div class="resulttabs"><button data-tab="cuts" class="active">جدول القص</button><button data-tab="hardware">الإكسسوارات</button><button data-tab="edge">الكنت</button></div>
-<div id="resultBody"></div>
-</section>
+<footer><span>MODULAR DESIGN PRO</span><span>Designed by <b>Mohammad sadaldeen</b></span><a href="legacy.html">النسخة السابقة والمشاريع القديمة</a></footer>
 </main>
-<footer>MODULAR DESIGN PRO <span>Designed by Mohammad Sad Al Deen</span></footer>
-</div>
-<dialog id="projectsDialog"><div class="dialoghead"><h2>مشاريعي المحفوظة</h2><button class="close" data-close="projectsDialog">×</button></div><div id="projectList"></div><p class="hint">المشاريع محفوظة على هذا الجهاز فقط.</p></dialog>
-<dialog id="installDialog"><div class="dialoghead"><h2>تثبيت التطبيق</h2><button class="close" data-close="installDialog">×</button></div><p>من الآيفون، افتح الرابط في Safari، ثم:</p><ol><li>اضغط زر المشاركة (مربع مع سهم للأعلى).</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة».</li></ol><p>سيظهر التطبيق بين تطبيقات الهاتف.</p></dialog>
-<div class="toast" role="status" id="toast"></div><section id="printSheet"></section>
-<script src="./pdf-v2.js"></script>
-<script src="./app-v2.js"></script>
-</body>
-</html>
+<dialog id="templateDialog"><div class="dialog-head"><h2 id="templateTitle">اختر نموذجًا</h2><button data-close="templateDialog" aria-label="إغلاق">×</button></div><div id="templates" class="templates"></div></dialog>
+<dialog id="projectDialog"><div class="dialog-head"><h2>مشاريعي</h2><button data-close="projectDialog">×</button></div><div id="savedList" class="saved-list"></div><div class="dialog-footer"><button id="backup" class="outline">تصدير نسخة JSON</button><label class="file-label">استيراد مشروع<input id="import" type="file" accept=".json,application/json" hidden></label></div><a class="legacy-link" href="legacy.html">المشاريع المحفوظة في النسخة القديمة</a></dialog>
+<dialog id="partDialog"><div class="dialog-head"><h2>تعديل قياس القص</h2><button data-close="partDialog">×</button></div><div id="partFields" class="fields"></div><div class="dialog-footer"><button id="applyPart" class="accent">اعتماد التعديل</button><button id="resetPart" class="outline">استعادة الحساب</button></div><p class="note">تعديل القائمة فقط؛ لا يغير هندسة الرسم.</p></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="engine-v3.js"></script><script src="visual-v3.js"></script><script src="report-v3.js"></script><script src="studio-v3.js"></script></body></html>
